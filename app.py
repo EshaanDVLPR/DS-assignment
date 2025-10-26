@@ -1,4 +1,5 @@
 import pygame, sys
+import random
 
 pygame.init()
 
@@ -14,10 +15,16 @@ screen = pygame.display.set_mode((800,600))
 clock = pygame.time.Clock()
 pygame.display.set_caption('DS-GameDev')
 
+
+score1 = 0
+score2 = 0
+
+font = pygame.font.Font(None, 64)
+
 y1 = y2 = 250
 width, height = 10, 100
 paddle_speed = 275
-ball_speed_x, ball_speed_y = 200, 200
+ball_speed_x, ball_speed_y = random.randint(150, 300), random.randint(150, 300)
 
 
 ball_radius = 10
@@ -62,8 +69,16 @@ while (flag):
         ball_speed_y *= 1.05
         ball_speed_x *= 1.05
     if ball.left <= 0 or ball.right >= 800:
+        if ball.left <= 0:
+            score1 += 1
+        elif ball.right >= 800:
+            score2 += 1
+
+        point.play()
         ball.x, ball.y = 375, 275
-        ball_speed_x, ball_speed_y = 200, 200
+        ball_speed_x, ball_speed_y = random.randint(150, 300), random.randint(150, 300)
+        
+        pygame.time.delay(250)
 
     if y1 < 0:
         y1 = 0
@@ -91,6 +106,13 @@ while (flag):
     pygame.draw.rect(screen, (188,188,188), rect1)
     pygame.draw.rect(screen, (188,188,188), rect2)
     pygame.draw.circle(screen, (255,255,255), (ball.x + ball_radius, ball.y + ball_radius), ball_radius)
+
+    
+    score1_surf = font.render(str(score1), True, (255,255,255))
+    score2_surf = font.render(str(score2), True, (255,255,255))
+    
+    screen.blit(score2_surf, (800//4 - score2_surf.get_width()//2, 20))
+    screen.blit(score1_surf, (3 * 800//4 - score1_surf.get_width()//2, 20))
     pygame.display.flip()
 
 
