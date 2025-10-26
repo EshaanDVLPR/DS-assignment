@@ -8,6 +8,7 @@
 ## Table of Contents
 1. [Pong Game (Pygame)](#pong-game-pygame)
 2. [Syscall Assignment: touch & cat in C](#syscall-assignment-touch--cat-in-c)
+2. [WebDev Assignment: Matter.js Plinko Simulation](#WebDev)
 3. [How to Run](#how-to-run)
 
 ---
@@ -47,6 +48,13 @@ Implemented **Unix-like `touch` and `cat`** commands using **Linux system calls*
 
 ---
 
+## WebDev Assignment: Matter.js Plinko Simulation
+
+- Implemented Matter.js Library with p5.js library to make a plinko simulation.
+- Created Division, Plinko and Particle class.
+
+---
+
 ## How to Run
 
 ### Pong Game
@@ -64,3 +72,6 @@ gcc cat.c -o cat
 ./touch <filename>
 ./cat <filename>
 ```
+
+### Plinko
+Hosted Live at:  [https://eshaanx00.github.io/plinko/](https://eshaanx00.github.io/plinko/)
